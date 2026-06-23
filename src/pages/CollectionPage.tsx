@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useDorsalStore } from "../store/useDorsalStore";
-import { KIT_LABEL, jerseyDisplayName } from "../domain/types";
+import { KIT_LABEL } from "../domain/types";
 import type { CollectionItem } from "../domain/types";
 import { JerseyImage } from "../components/ui/JerseyImage";
 
