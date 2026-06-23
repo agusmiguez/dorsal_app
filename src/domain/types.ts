@@ -7,6 +7,14 @@ export type KitType =
 
 export type Provenance = "verified" | "user_confirmed" | "model_estimated";
 
+/**
+ * Procedencia por-campo (columna `provenance` jsonb).
+ * Cada clave es un campo del jersey; el valor, cómo se obtuvo ese dato.
+ * Ausencia de una clave = se asume "verified" (el default del catálogo).
+ * Hoy en la DB solo aparece, p.ej., { iconic_players: "model_estimated" }.
+ */
+export type FieldProvenance = Partial<Record<keyof Jersey, Provenance>>;
+
 // ── Catalog ──────────────────────────────────────────────────────────────────
 
 export interface Jersey {
@@ -25,6 +33,7 @@ export interface Jersey {
   iconic_players: string[];     // jugadores icónicos, ej. ["Shevchenko", "Maldini"]
   rarity:         string | null;
   source:         Provenance;
+  provenance:     FieldProvenance | null;  // procedencia por-campo (jsonb); null = todo verified
   created_at:     string;       // ISO timestamp
   updated_at:     string;
   // Derived / joined:
