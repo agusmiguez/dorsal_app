@@ -12,6 +12,44 @@ const CONF_STYLES: Record<ConfidenceBand, { color: string; bg: string; border: s
   low:    { color: "text-alert", bg: "bg-alert/10", border: "border-alert/20", label: "Baja"  },
 };
 
+// primary_colors guarda nombres en inglés (del barrido k-means). Los mapeamos a
+// hex para el acento de la ficha y los swatches. Fuera de tokens de Tailwind a
+// propósito: son colores de dato, no de marca, así que van inline.
+const COLOR_HEX: Record<string, string> = {
+  white:     "#EFE9DA",
+  black:     "#1A1A1A",
+  red:       "#D7373B",
+  blue:      "#2D6CDF",
+  gray:      "#8A8A8A",
+  gold:      "#C9A24B",
+  navy:      "#1E2A4A",
+  yellow:    "#E8C547",
+  "sky blue":"#5BB8E8",
+  maroon:    "#7A1F2B",
+  green:     "#2E9E5B",
+  pink:      "#E48FB4",
+  orange:    "#E07A2F",
+  purple:    "#7A4FA3",
+};
+
+/** Color de acento de la ficha: primer color del catálogo, con fallback al brass. */
+function accentFor(colors: string[] | undefined): string {
+  const first = colors?.[0]?.toLowerCase();
+  return (first && COLOR_HEX[first]) || "#C9A24B";
+}
+
+/** Etiqueta legible para un color del catálogo. */
+const COLOR_LABEL: Record<string, string> = {
+  white: "Blanco", black: "Negro", red: "Rojo", blue: "Azul", gray: "Gris",
+  gold: "Dorado", navy: "Azul marino", yellow: "Amarillo", "sky blue": "Celeste",
+  maroon: "Granate", green: "Verde", pink: "Rosa", orange: "Naranja", purple: "Violeta",
+};
+
+/** true si un campo del jersey está marcado como estimado por un modelo. */
+function isEstimated(jersey: { provenance?: Record<string, string> | null }, field: string): boolean {
+  return jersey.provenance?.[field] === "model_estimated";
+}
+
 export function ResultPage() {
   const navigate     = useNavigate();
   const { lastScanResult, addToCollection } = useDorsalStore();
@@ -84,7 +122,10 @@ export function ResultPage() {
       <div className="flex-1 overflow-y-auto min-h-0 px-5 pb-5 space-y-2.5">
 
         {/* Hero card */}
-        <div className="bg-felt rounded-2xl p-5 border border-brass/10 flex justify-between items-center gap-4">
+        <div
+          className="bg-felt rounded-2xl p-5 border border-brass/10 flex justify-between items-center gap-4 border-l-4"
+          style={{ borderLeftColor: accentFor(jersey?.primary_colors) }}
+        >
           <div className="flex-1 min-w-0">
             <p className="text-[9px] text-bone-dim tracking-[2px] uppercase font-semibold mb-1">
               {jersey ? KIT_LABEL[jersey.kit_type] : vlm.tipo} · {jersey?.league_or_country ?? vlm.liga_o_pais}
@@ -93,12 +134,28 @@ export function ResultPage() {
             <p className="text-lg font-bold text-brass mt-0.5 mb-3">
               {jersey?.season ?? (vlm.rango_estimado || vlm.temporada)}
             </p>
-            <div className="flex flex-wrap gap-1.5">
+            <div className="flex flex-wrap gap-1.5 items-center">
               {(jersey?.manufacturer ?? vlm.marca) && (
                 <Chip>{jersey?.manufacturer ?? vlm.marca}</Chip>
               )}
               {(jersey?.sponsor ?? vlm.sponsor) && (
                 <Chip>{jersey?.sponsor ?? vlm.sponsor}</Chip>
+              )}
+              {/* Swatches de colores dominantes del catálogo */}
+              {jersey && jersey.primary_colors.length > 0 && (
+                <span className="flex items-center gap-1 ml-0.5">
+                  {jersey.primary_colors.slice(0, 4).map((c) => {
+                    const key = c.toLowerCase();
+                    return (
+                      <span
+                        key={c}
+                        title={COLOR_LABEL[key] ?? c}
+                        className="w-3 h-3 rounded-full border border-bone/20 shrink-0"
+                        style={{ backgroundColor: COLOR_HEX[key] ?? "#8A8A8A" }}
+                      />
+                    );
+                  })}
+                </span>
               )}
             </div>
           </div>
@@ -145,7 +202,10 @@ export function ResultPage() {
 
         {/* Iconic players */}
         {jersey && jersey.iconic_players.length > 0 && (
-          <InfoCard title="Jugadores icónicos">
+          <InfoCard
+            title="Jugadores icónicos"
+            badge={isEstimated(jersey, "iconic_players") ? <EstimatedPill /> : undefined}
+          >
             <div className="flex flex-wrap gap-1.5">
               {jersey.iconic_players.map((p) => (
                 <span
@@ -239,12 +299,24 @@ function AltThumb({ equipo, temporada }: { equipo: string; temporada: string }) 
   );
 }
 
-function InfoCard({ title, children }: { title: string; children: React.ReactNode }) {
+function InfoCard({ title, badge, children }: { title: string; badge?: React.ReactNode; children: React.ReactNode }) {
   return (
     <div className="bg-felt rounded-xl p-4 border border-brass/10">
-      <p className="text-[9px] text-bone-dim tracking-[2px] uppercase font-semibold mb-2.5">{title}</p>
+      <div className="flex items-center gap-2 mb-2.5">
+        <p className="text-[9px] text-bone-dim tracking-[2px] uppercase font-semibold">{title}</p>
+        {badge}
+      </div>
       {children}
     </div>
+  );
+}
+
+/** Pill "estimado" para campos marcados como model_estimated en provenance. */
+function EstimatedPill() {
+  return (
+    <span className="inline-flex items-center px-1.5 py-0.5 rounded-full bg-brass/10 text-brass-light text-[8px] tracking-wide uppercase font-semibold border border-brass/30">
+      Estimado
+    </span>
   );
 }
 
