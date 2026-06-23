@@ -1,8 +1,8 @@
 import { useNavigate } from "react-router-dom";
 import { useDorsalStore } from "../store/useDorsalStore";
 import { saveToCollection, jerseySignedUrl } from "../lib/supabase";
-import { KIT_LABEL, jerseyDisplayName, getConfidenceBand } from "../domain/types";
-import type { ConfidenceBand, Jersey } from "../domain/types";
+import { KIT_LABEL, getConfidenceBand } from "../domain/types";
+import type { ConfidenceBand } from "../domain/types";
 import { useState, useEffect } from "react";
 import { JerseyImage } from "../components/ui/JerseyImage";
 
@@ -14,7 +14,7 @@ const CONF_STYLES: Record<ConfidenceBand, { color: string; bg: string; border: s
 
 export function ResultPage() {
   const navigate     = useNavigate();
-  const { lastScanResult, addToCollection, isInCollection } = useDorsalStore();
+  const { lastScanResult, addToCollection } = useDorsalStore();
   const [saving, setSaving] = useState(false);
   const [saved,  setSaved]  = useState(false);
 
