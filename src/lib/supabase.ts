@@ -1,4 +1,5 @@
 import { createClient } from '@supabase/supabase-js'
+import type { Jersey } from '@/domain/types'
 
 const supabaseUrl = import.meta.env.VITE_SUPABASE_URL as string
 const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY as string
@@ -121,7 +122,7 @@ export interface VlmResult {
 export interface RunScanResult {
   scan: { id: string; [key: string]: unknown }
   vlm: VlmResult
-  jersey: Record<string, unknown> | null
+  jersey: Jersey | null
   confidence: number
   band: ConfidenceBand
 }
