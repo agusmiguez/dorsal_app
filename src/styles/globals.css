@@ -1,0 +1,46 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    -webkit-tap-highlight-color: transparent;
+    box-sizing: border-box;
+  }
+
+  html, body {
+    height: 100%;
+    overscroll-behavior: none;
+  }
+
+  body {
+    background-color: #0F1D14; /* turf */
+    color: #EFE9DA;             /* bone */
+  }
+
+  /* Scrollbar invisible en mobile panels */
+  .scrollbar-hide::-webkit-scrollbar { display: none; }
+  .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+
+  /* Safe areas para notch / home indicator */
+  .pt-safe  { padding-top:    env(safe-area-inset-top); }
+  .pb-safe  { padding-bottom: env(safe-area-inset-bottom); }
+  .h-safe-top { height: env(safe-area-inset-top); }
+
+  /* Input / textarea reset */
+  input, textarea {
+    background: transparent;
+    font-family: inherit;
+    font-size: inherit;
+  }
+  input::placeholder, textarea::placeholder {
+    color: #625D55; /* bone-faint */
+  }
+}
+
+@layer utilities {
+  /* Confidence bar color variants */
+  .bar-high   { background-color: #4FD87A; }
+  .bar-medium { background-color: #C9A24B; }
+  .bar-low    { background-color: #EF6B6B; }
+}

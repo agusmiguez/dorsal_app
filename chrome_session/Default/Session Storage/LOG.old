@@ -1,0 +1,15 @@
+2026/06/12-13:31:53.870 6864 Reusing MANIFEST C:\Users\Usuario\Desktop\dorsal\dorsal_app\chrome_session\Default\Session Storage/MANIFEST-000001
+2026/06/12-13:31:53.872 6864 Recovering log #16
+2026/06/12-13:31:53.877 6864 Reusing old log C:\Users\Usuario\Desktop\dorsal\dorsal_app\chrome_session\Default\Session Storage/000016.log 
+2026/06/12-13:32:01.151 5518 Level-0 table #20: started
+2026/06/12-13:32:01.161 5518 Level-0 table #20: 27244 bytes OK
+2026/06/12-13:32:01.164 5518 Delete type=0 #16
+2026/06/12-13:32:01.166 5518 Compacting 4@0 + 1@1 files
+2026/06/12-13:32:01.179 5518 Generated table #21@0: 337 keys, 30786 bytes
+2026/06/12-13:32:01.179 5518 Compacted 4@0 + 1@1 files => 30786 bytes
+2026/06/12-13:32:01.181 5518 compacted to: files[ 0 1 1 0 0 0 0 ]
+2026/06/12-13:32:01.182 5518 Delete type=2 #8
+2026/06/12-13:32:01.182 5518 Delete type=2 #11
+2026/06/12-13:32:01.183 5518 Delete type=2 #14
+2026/06/12-13:32:01.183 5518 Delete type=2 #17
+2026/06/12-13:32:01.183 5518 Delete type=2 #20
