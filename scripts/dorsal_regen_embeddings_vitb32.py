@@ -16,7 +16,7 @@ Correr desde la carpeta dorsal:
   python scripts/dorsal_regen_embeddings_vitb32.py
 """
 
-import io, time
+import io, os, time
 import httpx
 import torch
 from PIL import Image
@@ -27,10 +27,10 @@ import sys
 # Forzar a la terminal de Windows a usar UTF-8 para que no exploten los emojis
 sys.stdout.reconfigure(encoding='utf-8')
 
-SUPABASE_URL = "https://mcgkaezgvhgnogkiuhjq.supabase.co"
+SUPABASE_URL = os.environ["SUPABASE_URL"]
 # IMPORTANTE: usar la service_role key (no la anon) para poder escribir.
 # La sacás de Supabase > Settings > API > service_role (secret).
-SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1jZ2thZXpndmhnbm9na2l1aGpxIiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc4MTExMTUzNiwiZXhwIjoyMDk2Njg3NTM2fQ.TmrT1Be5wmpvoaff2TX0SW_4157c0d89jprLzLcYYcY"
+SUPABASE_KEY = os.environ["SUPABASE_SERVICE_KEY"]  # nunca la escribas en el código
 BUCKET = "jersey-images"
 
 # ─── Modelo: EXACTAMENTE el mismo que Transformers.js ───────────

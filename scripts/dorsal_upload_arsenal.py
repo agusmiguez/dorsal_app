@@ -7,8 +7,8 @@ from supabase import create_client
 sys.stdout.reconfigure(encoding='utf-8')
 
 # 1. CREDENCIALES Y RUTAS
-SUPABASE_URL = "https://mcgkaezgvhgnogkiuhjq.supabase.co"
-SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1jZ2thZXpndmhnbm9na2l1aGpxIiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc4MTExMTUzNiwiZXhwIjoyMDk2Njg3NTM2fQ.TmrT1Be5wmpvoaff2TX0SW_4157c0d89jprLzLcYYcY"
+SUPABASE_URL = os.environ["SUPABASE_URL"]
+SUPABASE_KEY = os.environ["SUPABASE_SERVICE_KEY"]  # nunca la escribas en el código
 BUCKET = "jersey-images"
 JSON_FILE = r"C:\Users\Usuario\Desktop\dorsal\dorsal_app\dorsal_urls.json"
 

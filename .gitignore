@@ -4,3 +4,7 @@ dist
 .env.local
 .DS_Store
 *.tsbuildinfo
+
+# Perfiles de navegador de los scrapers (contienen logins y cookies)
+chrome_session/
+playwright_user_data/
